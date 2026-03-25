@@ -244,6 +244,9 @@ class _AddBinDialogState extends State<_AddBinDialog> {
         "longitude": loc['longitude'],
         "ward": loc['ward'],
         "zone": loc['zone'],
+        "needsPickup": false,
+        "pickupRequested": false,
+        "pickupRequestId": null,
         "lastUpdated": FieldValue.serverTimestamp(),
         "subBins": {
           "organic": {"level": 0, "status": "Empty"},

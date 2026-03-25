@@ -145,14 +145,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        selectedIndex < navItems.length
-                            ? navItems[selectedIndex]["label"]
-                            : "Dashboard",
-                        style: const TextStyle(
-                          color: _textPrimary,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Text(
+                          selectedIndex < navItems.length
+                              ? navItems[selectedIndex]["label"]
+                              : "Dashboard",
+                          style: const TextStyle(
+                            color: _textPrimary,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       Row(

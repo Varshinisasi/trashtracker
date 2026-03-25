@@ -21,6 +21,15 @@ class OfficerComplaintsPage extends StatefulWidget {
 class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
   String selectedStatus = "pending";
 
+  String _normalizeStatus(String value) {
+    switch (value) {
+      case "in_progress":
+        return "ongoing";
+      default:
+        return value;
+    }
+  }
+
   Future<String> getOfficerArea() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -56,7 +65,7 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     statusCard("pending"),
-                    statusCard("in_progress"),
+                    statusCard("ongoing"),
                     statusCard("resolved"),
                   ],
                 ),
@@ -76,9 +85,12 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
 
                     final complaints = snapshot.data!.docs.where((doc) {
                       final data = doc.data() as Map<String, dynamic>;
+                      final complaintStatus = _normalizeStatus(
+                        (data["status"] ?? "").toString(),
+                      );
 
                       return data["area"] == officerArea &&
-                          data["status"] == selectedStatus;
+                          complaintStatus == selectedStatus;
                     }).toList();
 
                     if (complaints.isEmpty) {
@@ -97,6 +109,9 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
                         final description = data["description"];
                         final address = data["address"];
                         final status = data["status"];
+                        final displayStatus = _normalizeStatus(
+                          (status ?? "").toString(),
+                        );
 
                         return Container(
                           margin: const EdgeInsets.only(bottom: 20),
@@ -155,11 +170,13 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
                                         ),
                                         const Spacer(),
                                         Text(
-                                          status.replaceAll("_", " ").toUpperCase(),
+                                          displayStatus.replaceAll("_", " ").toUpperCase(),
                                           style: TextStyle(
                                             fontSize: 10,
                                             fontWeight: FontWeight.bold,
-                                            color: status == "pending" ? const Color(0xFFFF6B6B) : _accent,
+                                            color: displayStatus == "pending"
+                                                ? const Color(0xFFFF6B6B)
+                                                : _accent,
                                           ),
                                         ),
                                       ],
@@ -192,13 +209,13 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
                                     const SizedBox(height: 24),
 
                                     /// STATUS BUTTONS
-                                    if (status != "resolved")
+                                    if (displayStatus != "resolved")
                                       Row(
                                         children: [
-                                          if (status == "pending")
+                                          if (displayStatus == "pending")
                                             Expanded(
                                               child: ElevatedButton(
-                                                onPressed: () => updateStatus(doc.id, "in_progress"),
+                                                onPressed: () => updateStatus(doc.id, "ongoing"),
                                                 style: ElevatedButton.styleFrom(
                                                   backgroundColor: _accent,
                                                   foregroundColor: _bg,
@@ -209,7 +226,7 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
                                                 child: const Text("START WORK", style: TextStyle(fontWeight: FontWeight.bold)),
                                               ),
                                             ),
-                                          if (status == "pending") const SizedBox(width: 12),
+                                          if (displayStatus == "pending") const SizedBox(width: 12),
                                           Expanded(
                                             child: OutlinedButton(
                                               onPressed: () => updateStatus(doc.id, "resolved"),
@@ -281,18 +298,19 @@ class _OfficerComplaintsPageState extends State<OfficerComplaintsPage> {
     final data = complaintDoc.data() as Map<String, dynamic>;
 
     final userId = data["userId"];
+    final normalizedStatus = _normalizeStatus(status);
 
     /// 1️⃣ Update complaint status
-    await complaintRef.update({"status": status});
+    await complaintRef.update({"status": normalizedStatus});
 
     /// 2️⃣ Prepare notification message
     String message = "";
 
-    if (status == "in_progress") {
+    if (normalizedStatus == "ongoing") {
       message = "Your complaint is now being worked on.";
     }
 
-    if (status == "resolved") {
+    if (normalizedStatus == "resolved") {
       message = "Your complaint has been resolved.";
     }
 

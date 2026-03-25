@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../services/pickup_assignment_service.dart';
 
 // ─── THEME COLORS ───────────────────────────────────────────────────────────
 const _bg = Color(0xFF0D1117);
@@ -169,7 +170,7 @@ class DriverPickupScreen extends StatelessWidget {
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
             .collection("pickup_requests")
-            .where("status", isEqualTo: "pending")
+            .where("notifiedDriverId", isEqualTo: uid)
             .snapshots(),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
@@ -177,6 +178,7 @@ class DriverPickupScreen extends StatelessWidget {
           }
 
           final docs = snapshot.data!.docs
+              .where((doc) => (doc["status"] ?? "") == "pending")
               .where(
                 (d) => !List<String>.from(
                   d["rejectedDrivers"] ?? [],
@@ -442,38 +444,7 @@ class DriverPickupScreen extends StatelessWidget {
       "rejected": FieldValue.increment(1),
     }, SetOptions(merge: true));
 
-    final zone = data["zone"] ?? "";
-    final rejectedList = List<String>.from(data["rejectedDrivers"] ?? [])
-      ..add(uid);
-
-    final driversSnap = await FirebaseFirestore.instance
-        .collection("trucks")
-        .where("zone", isEqualTo: zone)
-        .where("shiftStarted", isEqualTo: true)
-        .get();
-
-    for (final truck in driversSnap.docs) {
-      final dId = truck["driverId"];
-      if (dId != null && !rejectedList.contains(dId)) {
-        await FirebaseFirestore.instance
-            .collection("driver_notifications")
-            .add({
-          "driverId": dId,
-          "title": "New Bin Pickup Request",
-          "body": "Bin ${data["binId"]} needs pickup at ${data["address"]}",
-          "requestId": requestId,
-          "binId": data["binId"],
-          "address": data["address"],
-          "zone": zone,
-          "ward": data["ward"],
-          "latitude": data["latitude"],
-          "longitude": data["longitude"],
-          "timestamp": FieldValue.serverTimestamp(),
-          "read": false,
-        });
-        break;
-      }
-    }
+    await assignToNextDriver(requestId);
   }
 
   Widget _chip(String label, Color color) {
@@ -590,6 +561,27 @@ class _DriverActiveTaskScreenState extends State<DriverActiveTaskScreen> {
           .get();
       final taskData = taskDoc.data() as Map<String, dynamic>;
       final ward = taskData["binLocation"]?["ward"] ?? "";
+      final pickupRequestId = taskData["pickupRequestId"] as String?;
+
+      if (pickupRequestId != null) {
+        await FirebaseFirestore.instance
+            .collection("pickup_requests")
+            .doc(pickupRequestId)
+            .update({
+          "status": "completed",
+          "completedAt": FieldValue.serverTimestamp(),
+        });
+
+        final binId = taskData["binId"] as String?;
+        if (binId != null && binId.isNotEmpty) {
+          await FirebaseFirestore.instance.collection("bins").doc(binId).update({
+            "needsPickup": false,
+            "pickupRequested": false,
+            "pickupRequestId": null,
+            "lastClearedAt": FieldValue.serverTimestamp(),
+          });
+        }
+      }
 
       final officerSnap = await FirebaseFirestore.instance
           .collection("users")
@@ -830,7 +822,7 @@ class _DriverActiveTaskScreenState extends State<DriverActiveTaskScreen> {
         _largeButton(
           onPressed: _navigateToBin,
           icon: Icons.navigation_rounded,
-          label: "LAUNCH NAVIGATION",
+          label: "NAVIGATE",
           color: _accent,
           textColor: _bg,
         ),
@@ -838,7 +830,7 @@ class _DriverActiveTaskScreenState extends State<DriverActiveTaskScreen> {
         _largeButton(
           onPressed: _isLoading ? null : _markAsCleared,
           icon: _isLoading ? null : Icons.check_circle_rounded,
-          label: _isLoading ? "PROCESSING..." : "CONFIRM CLEARANCE",
+          label: _isLoading ? "PROCESSING..." : "DONE",
           color: _surface,
           textColor: _accent,
           hasBorder: true,

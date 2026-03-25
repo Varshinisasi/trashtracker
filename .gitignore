@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Node modules (NEVER push this)
 node_modules/
 
@@ -15,6 +16,8 @@ serviceAccountKey.json
 
 # Ignore compiled JS (ONLY if you have source separately)
 *.js
+=======
+>>>>>>> 6a9faef0b4d02222c87ea9882a65ef848a1887b6
 # Miscellaneous
 *.class
 *.log

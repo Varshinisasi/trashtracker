@@ -1,7 +1,10 @@
 {
   "name": "trashtracker",
   "version": "1.0.0",
+<<<<<<< HEAD
   "main": "admin_verify.js",
+=======
+>>>>>>> 6a9faef0b4d02222c87ea9882a65ef848a1887b6
   "description": "A new Flutter project.",
   "main": "index.js",
   "directories": {
@@ -14,7 +17,10 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+<<<<<<< HEAD
   "description": "",
+=======
+>>>>>>> 6a9faef0b4d02222c87ea9882a65ef848a1887b6
   "dependencies": {
     "firebase-admin": "^13.7.0"
   }

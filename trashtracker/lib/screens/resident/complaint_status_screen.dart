@@ -78,7 +78,7 @@ class ComplaintStatusScreen extends StatelessWidget {
             child: TabBarView(
               children: [
                 ComplaintList(status: "pending"),
-                ComplaintList(status: "in-progress"),
+                ComplaintList(status: "ongoing"),
                 ComplaintList(status: "resolved"),
               ],
             ),
@@ -93,16 +93,32 @@ class ComplaintList extends StatelessWidget {
   final String status;
   const ComplaintList({super.key, required this.status});
 
+  String _normalizeStatus(String value) {
+    switch (value) {
+      case "in_progress":
+        return "ongoing";
+      default:
+        return value;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
+    final normalizedStatus = _normalizeStatus(status);
+
+    Query<Map<String, dynamic>> query = FirebaseFirestore.instance
+        .collection("complaints")
+        .where("userId", isEqualTo: user!.uid);
+
+    if (normalizedStatus == "ongoing") {
+      query = query.where("status", whereIn: ["ongoing", "in_progress"]);
+    } else {
+      query = query.where("status", isEqualTo: normalizedStatus);
+    }
 
     return StreamBuilder<QuerySnapshot>(
-      stream: FirebaseFirestore.instance
-          .collection("complaints")
-          .where("userId", isEqualTo: user!.uid)
-          .where("status", isEqualTo: status)
-          .snapshots(),
+      stream: query.snapshots(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator(color: _accent));
@@ -118,7 +134,7 @@ class ComplaintList extends StatelessWidget {
                 Icon(Icons.inbox_outlined, size: 48, color: _border),
                 const SizedBox(height: 16),
                 Text(
-                  "No ${status.replaceAll('-', ' ')} reports",
+                  "No ${normalizedStatus.replaceAll(RegExp(r'[-_]'), ' ')} reports",
                   style: const TextStyle(color: _textSecondary, fontSize: 14),
                 ),
               ],
@@ -133,7 +149,11 @@ class ComplaintList extends StatelessWidget {
           itemBuilder: (context, index) {
             final doc = complaints[index];
             final data = doc.data() as Map<String, dynamic>;
-            return _ComplaintCard(docId: doc.id, data: data, status: status);
+            return _ComplaintCard(
+              docId: doc.id,
+              data: data,
+              status: normalizedStatus,
+            );
           },
         );
       },
@@ -159,6 +179,7 @@ class _ComplaintCard extends StatelessWidget {
     final timestamp = data["timestamp"] as Timestamp?;
     final category = data["category"] as String? ?? "General";
     final addr = data["address"] as String? ?? "Location not specified";
+    final displayStatus = status == "in_progress" ? "ongoing" : status;
 
     return Container(
       decoration: BoxDecoration(
@@ -208,6 +229,33 @@ class _ComplaintCard extends StatelessWidget {
                                 fontSize: 11,
                               ),
                             ),
+                          const Spacer(),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: displayStatus == "resolved"
+                                ? _accent.withOpacity(0.1)
+                                : (displayStatus == "ongoing"
+                                    ? Colors.orange.withOpacity(0.1)
+                                    : _error.withOpacity(0.1)),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              displayStatus.replaceAll('_', ' ').toUpperCase(),
+                              style: TextStyle(
+                                color: displayStatus == "resolved"
+                                    ? _accent
+                                    : (displayStatus == "ongoing"
+                                        ? Colors.orange
+                                        : _error),
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 12),

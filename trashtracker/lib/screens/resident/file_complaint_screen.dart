@@ -102,21 +102,28 @@ class _FileComplaintScreenState extends State<FileComplaintScreen> {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) throw Exception("User not logged in");
 
+      debugPrint("Fetching location...");
       final locationData = await LocationService().getLocationData();
       if (locationData == null) throw Exception("Could not fetch location");
+      debugPrint("Location fetched: $locationData");
 
       latitude = locationData["latitude"];
       longitude = locationData["longitude"];
-      address = locationData["address"];
-      area = locationData["area"];
+      address = locationData["address"] ?? "Unknown address";
+      area = locationData["area"] ?? "Unknown area";
 
       String? imageUrl;
       if (_webImage != null) {
+        debugPrint("Uploading web image to Cloudinary...");
         imageUrl = await uploadToCloudinary(_webImage!);
+        debugPrint("Image uploaded: $imageUrl");
       } else if (_selectedImage != null) {
+        debugPrint("Uploading file image to Cloudinary...");
         imageUrl = await uploadToCloudinary(await _selectedImage!.readAsBytes());
+        debugPrint("Image uploaded: $imageUrl");
       }
 
+      debugPrint("Adding complaint to Firestore...");
       await FirebaseFirestore.instance.collection("complaints").add({
         "userId": user.uid,
         "category": selectedCategory,
@@ -129,7 +136,9 @@ class _FileComplaintScreenState extends State<FileComplaintScreen> {
         "area": area,
         "timestamp": FieldValue.serverTimestamp(),
       });
+      debugPrint("Complaint added successfully.");
 
+      debugPrint("Adding notification to Firestore...");
       await FirebaseFirestore.instance.collection("notifications").add({
         "userId": user.uid,
         "title": "Complaint Submitted",
@@ -137,6 +146,7 @@ class _FileComplaintScreenState extends State<FileComplaintScreen> {
         "timestamp": FieldValue.serverTimestamp(),
         "isRead": false,
       });
+      debugPrint("Notification added successfully.");
 
       if (!mounted) return;
       showDialog(

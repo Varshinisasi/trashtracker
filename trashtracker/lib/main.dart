@@ -1,20 +1,22 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
 import 'screens/resident/notification_screen.dart';
+import 'services/background_service.dart';
+import 'services/bin_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // ❌ Remove this:
-  // await NotificationService.initialize();
+  BackgroundService.startBinMonitoring();
+  unawaited(BinMonitorService.checkBinLevels());
 
-  // ✅ Correct: you need to create an instance
-  // If truckId and context are not available yet (like on login), you should call initialize
-  // after login, passing the truckId and context
   runApp(const MyApp());
 }
 

@@ -6,7 +6,6 @@ import 'truck_monitor_page.dart';
 import 'bin_monitor_page.dart';
 import '../../services/auth_service.dart';
 
-// ─── THEME COLORS ───────────────────────────────────────────────────────────
 const _bg = Color(0xFF0D1117);
 const _surface = Color(0xFF161B22);
 const _card = Color(0xFF21262D);
@@ -24,31 +23,29 @@ class OfficerDashboard extends StatefulWidget {
 
 class _OfficerDashboardState extends State<OfficerDashboard> {
   int selectedIndex = 0;
-  int _unreadAlerts = 0;
+  int _criticalAlerts = 0;
 
   @override
   void initState() {
     super.initState();
-    _listenUnreadAlerts();
+    _listenCriticalAlerts();
   }
 
-  void _listenUnreadAlerts() {
+  void _listenCriticalAlerts() {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
 
-    // If the collection doesn't exist yet, Firestore just returns 0 docs
-    // — it will NOT throw an error, so this is safe even before first alert
     FirebaseFirestore.instance
         .collection("officer_notifications")
         .where("officerId", isEqualTo: uid)
         .where("read", isEqualTo: false)
         .snapshots()
         .listen((snap) {
-          if (mounted) setState(() => _unreadAlerts = snap.docs.length);
+          final critical = snap.docs.where(_isBinAlert).length;
+          if (mounted) setState(() => _criticalAlerts = critical);
         });
   }
 
-  // ── 4 tabs — Map Overview removed
   final List<Map<String, dynamic>> navItems = const [
     {"icon": Icons.report_rounded, "label": "View Complaints"},
     {"icon": Icons.local_shipping_rounded, "label": "Truck Tracking"},
@@ -72,107 +69,173 @@ class _OfficerDashboardState extends State<OfficerDashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bg,
-      body: Column(
-        children: [
-          /// TOP BAR
-          Container(
-            height: 60,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              color: _surface,
-              border: Border(bottom: BorderSide(color: _border)),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            alignment: Alignment.centerLeft,
-            child: const Text(
-              "Officer Dashboard",
-              style: TextStyle(
-                color: _textPrimary,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                letterSpacing: -0.5,
-              ),
-            ),
-          ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final isCompact = constraints.maxWidth < 900;
 
-          /// BODY
-          Expanded(
-            child: Row(
-              children: [
-                /// SIDEBAR
-                Container(
-                  width: 230,
+          return Column(
+            children: [
+              Container(
+                height: 60,
+                width: double.infinity,
+                decoration: const BoxDecoration(
                   color: _surface,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 30),
-
-                      ...List.generate(navItems.length, (index) {
-                        return _sidebarItem(
-                          navItems[index]["icon"] as IconData,
-                          navItems[index]["label"] as String,
-                          index,
-                        );
-                      }),
-
-                      const Spacer(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Divider(color: _border),
-                      ),
-                      const SizedBox(height: 8),
-
-                      /// LOGOUT
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 4,
-                        ),
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.logout_rounded,
-                            color: Color(0xFFFF6B6B),
-                            size: 20,
-                          ),
-                          title: const Text(
-                            "Logout",
-                            style: TextStyle(
-                              color: Color(0xFFFF6B6B),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
+                  border: Border(bottom: BorderSide(color: _border)),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                alignment: Alignment.centerLeft,
+                child: const Text(
+                  "Officer Dashboard",
+                  style: TextStyle(
+                    color: _textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: isCompact
+                    ? _buildCompactBody()
+                    : Row(
+                        children: [
+                          _buildSidebar(),
+                          Container(width: 1, color: _border),
+                          Expanded(
+                            child: Container(
+                              color: _bg,
+                              child: pages[selectedIndex],
                             ),
                           ),
-                          onTap: _logout,
-                        ),
+                        ],
                       ),
-                      const SizedBox(height: 16),
-                    ],
-                  ),
-                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 
-                /// SIDEBAR BORDER
-                Container(width: 1, color: _border),
-
-                /// MAIN CONTENT
-                Expanded(
-                  child: Container(
-                    color: _bg,
-                    child: pages[selectedIndex],
-                  ),
+  Widget _buildSidebar() {
+    return Container(
+      width: 230,
+      color: _surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 30),
+          ...List.generate(navItems.length, (index) {
+            return _sidebarItem(
+              navItems[index]["icon"] as IconData,
+              navItems[index]["label"] as String,
+              index,
+            );
+          }),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Divider(color: _border),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 4,
+            ),
+            child: ListTile(
+              leading: const Icon(
+                Icons.logout_rounded,
+                color: Color(0xFFFF6B6B),
+                size: 20,
+              ),
+              title: const Text(
+                "Logout",
+                style: TextStyle(
+                  color: Color(0xFFFF6B6B),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
                 ),
-              ],
+              ),
+              onTap: _logout,
             ),
           ),
+          const SizedBox(height: 16),
         ],
       ),
     );
   }
 
+  Widget _buildCompactBody() {
+    return Column(
+      children: [
+        Container(
+          height: 64,
+          decoration: const BoxDecoration(
+            color: _surface,
+            border: Border(bottom: BorderSide(color: _border)),
+          ),
+          child: _buildCompactNavBar(),
+        ),
+        Expanded(
+          child: Container(
+            color: _bg,
+            child: pages[selectedIndex],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCompactNavBar() {
+    return ListView.separated(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      scrollDirection: Axis.horizontal,
+      itemCount: navItems.length + 1,
+      separatorBuilder: (_, __) => const SizedBox(width: 8),
+      itemBuilder: (context, index) {
+        if (index == navItems.length) {
+          return TextButton.icon(
+            onPressed: _logout,
+            icon: const Icon(Icons.logout_rounded, color: Color(0xFFFF6B6B)),
+            label: const Text(
+              "Logout",
+              style: TextStyle(
+                color: Color(0xFFFF6B6B),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          );
+        }
+
+        final item = navItems[index];
+        final isSelected = selectedIndex == index;
+
+        return ChoiceChip(
+          selected: isSelected,
+          onSelected: (_) => setState(() => selectedIndex = index),
+          label: Text(item["label"] as String),
+          avatar: Icon(
+            item["icon"] as IconData,
+            size: 18,
+            color: isSelected ? _bg : _textSecondary,
+          ),
+          labelStyle: TextStyle(
+            color: isSelected ? _bg : _textSecondary,
+            fontWeight: FontWeight.w600,
+            fontSize: 12,
+          ),
+          selectedColor: _accent,
+          backgroundColor: _card,
+          side: BorderSide(color: isSelected ? _accent : _border),
+        );
+      },
+    );
+  }
+
   Widget _sidebarItem(IconData icon, String title, int index) {
     final isSelected = selectedIndex == index;
-    // Alerts is now index 3 (was 4)
-    final bool showBadge = index == 3 && _unreadAlerts > 0;
+    final bool showBadge = index == 3 && _criticalAlerts > 0;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
@@ -220,7 +283,7 @@ class _OfficerDashboardState extends State<OfficerDashboard> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          _unreadAlerts > 9 ? "9+" : "$_unreadAlerts",
+                          _criticalAlerts > 9 ? "9+" : "$_criticalAlerts",
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 8,
@@ -248,9 +311,6 @@ class _OfficerDashboardState extends State<OfficerDashboard> {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-//  OFFICER ALERTS PAGE
-// ─────────────────────────────────────────────────────────────────
 class _OfficerAlertsPage extends StatelessWidget {
   const _OfficerAlertsPage();
 
@@ -265,12 +325,10 @@ class _OfficerAlertsPage extends StatelessWidget {
           .orderBy("timestamp", descending: true)
           .snapshots(),
       builder: (context, snapshot) {
-        // ── Still waiting for first response
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        // ── Firestore error (e.g. missing index)
         if (snapshot.hasError) {
           return _errorState(
             "Could not load alerts",
@@ -278,14 +336,13 @@ class _OfficerAlertsPage extends StatelessWidget {
           );
         }
 
-        final docs = snapshot.data?.docs ?? [];
+        final docs = snapshot.data?.docs.where(_isBinAlert).toList() ?? [];
 
-        // ── Empty — collection may not exist yet, that's fine
         if (docs.isEmpty) {
           return _emptyState(
             Icons.notifications_none,
-            "No alerts yet",
-            "Alerts will appear here when a bin is full\nor a driver accepts a pickup.",
+            "No bin alerts yet",
+            "Alerts will appear here when a bin is full\nor overflowing in your area.",
           );
         }
 
@@ -295,7 +352,11 @@ class _OfficerAlertsPage extends StatelessWidget {
           itemBuilder: (context, i) {
             final data = docs[i].data() as Map<String, dynamic>;
             final isUnread = !(data["read"] ?? false);
-            final hasDriver = (data["driverName"] ?? "").toString().isNotEmpty;
+            final fillLevel = (data["fillLevel"] as num?)?.toInt() ?? 0;
+            final alertLevel = _deriveAlertLevel(data);
+            final alertColor = alertLevel == "Overflow"
+                ? const Color(0xFFFF6B6B)
+                : Colors.orange;
 
             return Container(
               margin: const EdgeInsets.only(bottom: 16),
@@ -335,7 +396,7 @@ class _OfficerAlertsPage extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              hasDriver ? Icons.local_shipping_rounded : Icons.warning_amber_rounded,
+                              Icons.warning_amber_rounded,
                               color: isUnread ? _accent : _textSecondary,
                               size: 20,
                             ),
@@ -346,16 +407,20 @@ class _OfficerAlertsPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  data["title"] ?? "",
+                                  data["title"] ?? "Bin Alert",
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
-                                    color: isUnread ? _textPrimary : _textSecondary,
+                                    color: isUnread
+                                        ? _textPrimary
+                                        : _textSecondary,
                                   ),
                                 ),
                                 if (data["timestamp"] != null)
                                   Text(
-                                    _formatTime((data["timestamp"] as dynamic).toDate()),
+                                    _formatTime(
+                                      (data["timestamp"] as dynamic).toDate(),
+                                    ),
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: _textSecondary.withOpacity(0.7),
@@ -384,43 +449,61 @@ class _OfficerAlertsPage extends StatelessWidget {
                           height: 1.5,
                         ),
                       ),
-                      if (hasDriver) ...[
-                        const SizedBox(height: 16),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: _accent.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: _accent.withOpacity(0.2)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.check_circle_rounded, color: _accent, size: 16),
-                              const SizedBox(width: 8),
-                              Text(
-                                "Accepted by: ${data["driverName"]}",
-                                style: const TextStyle(
-                                  color: _accent,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
+                      const SizedBox(height: 16),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: alertColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: alertColor.withOpacity(0.2),
                           ),
                         ),
-                      ],
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              alertLevel == "Overflow"
+                                  ? Icons.error_outline_rounded
+                                  : Icons.warning_amber_rounded,
+                              color: alertColor,
+                              size: 16,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              "$alertLevel at $fillLevel%",
+                              style: TextStyle(
+                                color: alertColor,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: 16),
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
                         children: [
                           if ((data["ward"] ?? "").toString().isNotEmpty)
-                            _chip(Icons.location_city_rounded, "Ward: ${data["ward"]}"),
+                            _chip(
+                              Icons.location_city_rounded,
+                              "Ward: ${data["ward"]}",
+                            ),
                           if ((data["zone"] ?? "").toString().isNotEmpty)
-                            _chip(Icons.grid_view_rounded, "Zone: ${data["zone"]}"),
+                            _chip(
+                              Icons.grid_view_rounded,
+                              "Zone: ${data["zone"]}",
+                            ),
                           if ((data["binId"] ?? "").toString().isNotEmpty)
-                            _chip(Icons.delete_outline_rounded, "Bin: ${data["binId"]}"),
+                            _chip(
+                              Icons.delete_outline_rounded,
+                              "Bin: ${data["binId"]}",
+                            ),
                         ],
                       ),
                     ],
@@ -469,9 +552,24 @@ class _OfficerAlertsPage extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-//  SHARED EMPTY / ERROR STATE WIDGETS
-// ─────────────────────────────────────────────────────────────────
+bool _isBinAlert(QueryDocumentSnapshot doc) {
+  final data = doc.data() as Map<String, dynamic>;
+  return data["type"] == "bin_level" ||
+      data["alertLevel"] != null ||
+      (data["title"] ?? "").toString().contains("Bin ");
+}
+
+String _deriveAlertLevel(Map<String, dynamic> data) {
+  final title = (data["title"] ?? "").toString().toLowerCase();
+  if (title.contains("overflow")) return "Overflow";
+  if (title.contains("full")) return "Full";
+
+  final level = (data["fillLevel"] as num?)?.toInt() ?? 0;
+  if (level > 95) return "Overflow";
+  if (level >= 90) return "Full";
+  return "Alert";
+}
+
 Widget _emptyState(IconData icon, String title, String subtitle) {
   return Center(
     child: Padding(
@@ -516,7 +614,11 @@ Widget _errorState(String title, String detail) {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline_rounded, size: 48, color: Color(0xFFFF6B6B)),
+          const Icon(
+            Icons.error_outline_rounded,
+            size: 48,
+            color: Color(0xFFFF6B6B),
+          ),
           const SizedBox(height: 20),
           Text(
             title,

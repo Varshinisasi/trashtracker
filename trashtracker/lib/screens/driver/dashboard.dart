@@ -434,12 +434,14 @@ class _DriverDashboardState extends State<DriverDashboard> {
   Widget _buildHeaderActions() {
     return Row(
       children: [
-        _headerIconButton(
-          Icons.analytics_outlined,
+        _headerBadgeButton(
+          Icons.assignment_turned_in_rounded,
+          _pendingPickupCount(),
           () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => DriverPickupScreen(truckId: activeTruckId)),
+              builder: (_) => DriverPickupScreen(truckId: activeTruckId),
+            ),
           ),
         ),
         const SizedBox(width: 8),
@@ -480,6 +482,60 @@ class _DriverDashboardState extends State<DriverDashboard> {
         onPressed: onTap,
       ),
     );
+  }
+
+  Widget _headerBadgeButton(
+    IconData icon,
+    Stream<int> countStream,
+    VoidCallback onTap, {
+    Color? color,
+  }) {
+    return StreamBuilder<int>(
+      stream: countStream,
+      builder: (context, snapshot) {
+        final count = snapshot.data ?? 0;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            _headerIconButton(icon, onTap, color: color),
+            if (count > 0)
+              Positioned(
+                right: 2,
+                top: 2,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: _error,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: _surface, width: 1),
+                  ),
+                  constraints: const BoxConstraints(minWidth: 18),
+                  child: Text(
+                    count > 9 ? "9+" : "$count",
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Stream<int> _pendingPickupCount() {
+    final uid = FirebaseAuth.instance.currentUser!.uid;
+    return FirebaseFirestore.instance
+        .collection("pickup_requests")
+        .where("notifiedDriverId", isEqualTo: uid)
+        .where("status", isEqualTo: "pending")
+        .snapshots()
+        .map((snapshot) => snapshot.docs.length);
   }
 
   Widget _buildStatusBanner() {

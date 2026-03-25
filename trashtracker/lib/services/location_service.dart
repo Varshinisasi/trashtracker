@@ -74,6 +74,7 @@ class LocationService {
 
       Position position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 10),
       );
 
       return await _getLocationWithGeocoding(
@@ -155,6 +156,8 @@ class LocationService {
         String country = lowerCaseAddress['country'] ?? "";
         String pincode = lowerCaseAddress['postcode'] ?? "";
 
+        String address = data["display_name"] ?? "";
+
         return {
           "latitude": latitude,
           "longitude": longitude,
@@ -164,6 +167,8 @@ class LocationService {
           "state": state,
           "country": country,
           "pincode": pincode,
+          "area": ward != "Unknown Ward" ? ward : (zone != "Unknown Zone" ? zone : city),
+          "address": address,
         };
       }
     } catch (e) {
