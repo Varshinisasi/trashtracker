@@ -1,0 +1,338 @@
+Analyzing trashtracker...                                       
+
+warning - The declaration '_card' isn't referenced - lib\screens\admin\add_bin_tab.dart:8:7 - unused_element
+  error - Methods can't be invoked in constant expressions - lib\screens\admin\add_bin_tab.dart:72:33 - const_eval_method_invocation
+  error - Methods can't be invoked in constant expressions - lib\screens\admin\add_bin_tab.dart:101:47 - const_eval_method_invocation
+  error - The named parameter 'height' isn't defined - lib\screens\admin\add_bin_tab.dart:101:56 - undefined_named_parameter
+  error - Methods can't be invoked in constant expressions - lib\screens\admin\add_bin_tab.dart:137:15 - const_eval_method_invocation
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:150:26 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:173:15 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:175:15 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:194:19 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:207:17 - creation_with_non_type
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\add_bin_tab.dart:208:66 - deprecated_member_use
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:209:17 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:210:17 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:275:19 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:276:19 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:278:19 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:280:19 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:284:91 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:286:23 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:295:44 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:295:146 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:352:23 - creation_with_non_type
+  error - The named parameter 'maxLines' isn't defined - lib\screens\admin\add_bin_tab.dart:358:98 - undefined_named_parameter
+  error - The argument type 'List<dynamic>' can't be assigned to the parameter type 'List<Widget>'.  - lib\screens\admin\add_bin_tab.dart:374:27 - argument_type_not_assignable
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:390:17 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:392:17 - creation_with_non_type
+  error - The name 'SizedBox' isn't a class - lib\screens\admin\add_bin_tab.dart:402:17 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:420:20 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:423:81 - creation_with_non_type
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:427:24 - creation_with_non_type
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:432:2 - strict_top_level_inference
+  error - Functions must have an explicit list of parameters - lib\screens\admin\add_bin_tab.dart:432:2 - missing_function_parameters
+  error - A function body must be provided - lib\screens\admin\add_bin_tab.dart:432:4 - missing_function_body
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:432:4 - expected_executable
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:432:5 - strict_top_level_inference
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:433:23 - strict_top_level_inference
+  error - Named parameters must be enclosed in curly braces ('{' and '}') - lib\screens\admin\add_bin_tab.dart:433:27 - named_parameter_outside_group
+  error - Using a colon as the separator before a default value is no longer supported - lib\screens\admin\add_bin_tab.dart:433:27 - obsolete_colon_for_default_value
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:434:23 - strict_top_level_inference
+  error - Named parameters must be enclosed in curly braces ('{' and '}') - lib\screens\admin\add_bin_tab.dart:434:30 - named_parameter_outside_group
+  error - Using a colon as the separator before a default value is no longer supported - lib\screens\admin\add_bin_tab.dart:434:30 - obsolete_colon_for_default_value
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:435:23 - strict_top_level_inference
+  error - Named parameters must be enclosed in curly braces ('{' and '}') - lib\screens\admin\add_bin_tab.dart:435:28 - named_parameter_outside_group
+  error - Using a colon as the separator before a default value is no longer supported - lib\screens\admin\add_bin_tab.dart:435:28 - obsolete_colon_for_default_value
+  error - The default value of an optional parameter must be constant - lib\screens\admin\add_bin_tab.dart:435:30 - non_constant_default_value
+  error - A function body must be provided - lib\screens\admin\add_bin_tab.dart:438:22 - missing_function_body
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:438:22 - expected_executable
+   info - An uninitialized variable should have an explicit type annotation - lib\screens\admin\add_bin_tab.dart:439:21 - prefer_typing_uninitialized_variables
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:439:21 - strict_top_level_inference
+  error - Expected to find ';' - lib\screens\admin\add_bin_tab.dart:439:21 - expected_token
+  error - Variables must be declared using the keywords 'const', 'final', 'var' or a type name - lib\screens\admin\add_bin_tab.dart:439:21 - missing_const_final_var_or_type
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:439:26 - expected_executable
+  error - Can't have modifier 'const' here - lib\screens\admin\add_bin_tab.dart:439:28 - extraneous_modifier
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:439:34 - strict_top_level_inference
+   info - The variable name 'Text' isn't a lowerCamelCase identifier - lib\screens\admin\add_bin_tab.dart:439:34 - non_constant_identifier_names
+  error - Expected an identifier - lib\screens\admin\add_bin_tab.dart:440:23 - missing_identifier
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:441:23 - strict_top_level_inference
+  error - Named parameters must be enclosed in curly braces ('{' and '}') - lib\screens\admin\add_bin_tab.dart:441:28 - named_parameter_outside_group
+  error - Using a colon as the separator before a default value is no longer supported - lib\screens\admin\add_bin_tab.dart:441:28 - obsolete_colon_for_default_value
+  error - The default value of an optional parameter must be constant - lib\screens\admin\add_bin_tab.dart:441:30 - non_constant_default_value
+  error - A function body must be provided - lib\screens\admin\add_bin_tab.dart:445:22 - missing_function_body
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:445:22 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:446:19 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:446:20 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:447:17 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:447:18 - expected_executable
+  error - Can't have modifier 'const' here - lib\screens\admin\add_bin_tab.dart:448:17 - extraneous_modifier
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:448:23 - strict_top_level_inference
+   info - The variable name 'SizedBox' isn't a lowerCamelCase identifier - lib\screens\admin\add_bin_tab.dart:448:23 - non_constant_identifier_names
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:448:32 - strict_top_level_inference
+  error - Named parameters must be enclosed in curly braces ('{' and '}') - lib\screens\admin\add_bin_tab.dart:448:37 - named_parameter_outside_group
+  error - Using a colon as the separator before a default value is no longer supported - lib\screens\admin\add_bin_tab.dart:448:37 - obsolete_colon_for_default_value
+  error - A function body must be provided - lib\screens\admin\add_bin_tab.dart:448:42 - missing_function_body
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:448:42 - expected_executable
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:449:17 - strict_top_level_inference
+   info - The variable name 'Expanded' isn't a lowerCamelCase identifier - lib\screens\admin\add_bin_tab.dart:449:17 - non_constant_identifier_names
+   info - Missing type annotation - lib\screens\admin\add_bin_tab.dart:450:19 - strict_top_level_inference
+  error - Named parameters must be enclosed in curly braces ('{' and '}') - lib\screens\admin\add_bin_tab.dart:450:24 - named_parameter_outside_group
+  error - Using a colon as the separator before a default value is no longer supported - lib\screens\admin\add_bin_tab.dart:450:24 - obsolete_colon_for_default_value
+  error - The default value of an optional parameter must be constant - lib\screens\admin\add_bin_tab.dart:450:26 - non_constant_default_value
+  error - Undefined name 'context' - lib\screens\admin\add_bin_tab.dart:451:52 - undefined_identifier
+  error - The name 'Text' isn't a class - lib\screens\admin\add_bin_tab.dart:461:34 - creation_with_non_type
+  error - A function body must be provided - lib\screens\admin\add_bin_tab.dart:466:18 - missing_function_body
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:466:18 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:467:15 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:467:16 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:468:13 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:468:14 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:469:11 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:469:12 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:470:9 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:470:10 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:471:7 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:471:8 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:472:5 - expected_executable
+  error - Unexpected text ';' - lib\screens\admin\add_bin_tab.dart:472:6 - unexpected_token
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:473:3 - expected_executable
+  error - Expected a method, getter, setter or operator declaration - lib\screens\admin\add_bin_tab.dart:474:1 - expected_executable
+  error - The values in a const list literal must be constants - lib\screens\admin\admin_dashboard.dart:43:14 - non_constant_list_element
+  error - The values in a const map literal must be constant - lib\screens\admin\admin_dashboard.dart:43:14 - non_constant_map_value
+  error - The getter 'people_variant_outlined' isn't defined for the type 'Icons' - lib\screens\admin\admin_dashboard.dart:43:20 - undefined_getter
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\admin_dashboard.dart:52:36 - use_build_context_synchronously
+  error - 'Expanded' isn't a function - lib\screens\admin\admin_dashboard.dart:65:11 - invocation_of_non_function
+  error - The name 'Expanded' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:65:11 - ambiguous_import
+  error - 'Expanded' isn't a function - lib\screens\admin\admin_dashboard.dart:69:17 - invocation_of_non_function
+  error - The name 'Expanded' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:69:17 - ambiguous_import
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:98:21 - ambiguous_import
+  error - 'Text' isn't a function - lib\screens\admin\admin_dashboard.dart:106:15 - invocation_of_non_function
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:106:15 - ambiguous_import
+  error - The name 'SizedBox' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:122:17 - ambiguous_import
+  error - 'Text' isn't a function - lib\screens\admin\admin_dashboard.dart:139:16 - invocation_of_non_function
+  error - Invalid constant value - lib\screens\admin\admin_dashboard.dart:139:16 - invalid_constant
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:139:16 - ambiguous_import
+  error - The name 'SizedBox' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:153:17 - ambiguous_import
+  error - The name 'SizedBox' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:155:17 - ambiguous_import
+  error - 'Expanded' isn't a function - lib\screens\admin\admin_dashboard.dart:156:11 - invocation_of_non_function
+  error - The name 'Expanded' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:156:11 - ambiguous_import
+  error - 'Text' isn't a function - lib\screens\admin\admin_dashboard.dart:171:32 - invocation_of_non_function
+  error - Invalid constant value - lib\screens\admin\admin_dashboard.dart:171:32 - invalid_constant
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:171:32 - ambiguous_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_dashboard.dart:203:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_dashboard.dart:205:49 - deprecated_member_use
+  error - The name 'SizedBox' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:209:17 - ambiguous_import
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:210:17 - ambiguous_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_dashboard.dart:238:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_dashboard.dart:241:43 - deprecated_member_use
+  error - The name 'SizedBox' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:251:21 - ambiguous_import
+  error - 'Text' isn't a function - lib\screens\admin\admin_dashboard.dart:252:15 - invocation_of_non_function
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:252:15 - ambiguous_import
+  error - 'SizedBox' isn't a function - lib\screens\admin\admin_dashboard.dart:283:15 - invocation_of_non_function
+  error - Invalid constant value - lib\screens\admin\admin_dashboard.dart:283:15 - invalid_constant
+  error - The name 'SizedBox' is defined in the libraries 'package:flutter/src/widgets/basic.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:283:15 - ambiguous_import
+  error - The values in a const list literal must be constants - lib\screens\admin\admin_dashboard.dart:283:15 - non_constant_list_element
+  error - 'Text' isn't a function - lib\screens\admin\admin_dashboard.dart:284:15 - invocation_of_non_function
+  error - The name 'Text' is defined in the libraries 'package:flutter/src/widgets/text.dart (via package:flutter/material.dart)' and 'package:trashtracker/screens/admin/add_bin_tab.dart' - lib\screens\admin\admin_dashboard.dart:284:15 - ambiguous_import
+  error - The values in a const list literal must be constants - lib\screens\admin\admin_dashboard.dart:284:15 - non_constant_list_element
+warning - The declaration '_bg' isn't referenced - lib\screens\admin\admin_rankings_tab.dart:5:7 - unused_element
+warning - The declaration '_card' isn't referenced - lib\screens\admin\admin_rankings_tab.dart:7:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:117:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:127:112 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:127:136 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:129:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:158:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:165:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_rankings_tab.dart:171:45 - deprecated_member_use
+  error - Undefined name '_success' - lib\screens\admin\admin_rankings_tab.dart:188:69 - undefined_identifier
+warning - The declaration '_bg' isn't referenced - lib\screens\admin\admin_stats_tab.dart:5:7 - unused_element
+warning - The declaration '_card' isn't referenced - lib\screens\admin\admin_stats_tab.dart:7:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_stats_tab.dart:111:96 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_stats_tab.dart:145:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_stats_tab.dart:212:46 - deprecated_member_use
+warning - Unused import: 'package:url_launcher/url_launcher.dart' - lib\screens\admin\admin_truck_monitoring.dart:6:8 - unused_import
+warning - The declaration '_card' isn't referenced - lib\screens\admin\admin_truck_monitoring.dart:11:7 - unused_element
+warning - The declaration '_accent' isn't referenced - lib\screens\admin\admin_truck_monitoring.dart:12:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_truck_monitoring.dart:260:139 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_truck_monitoring.dart:275:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_truck_monitoring.dart:292:126 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_truck_monitoring.dart:335:58 - deprecated_member_use
+warning - The declaration '_card' isn't referenced - lib\screens\admin\create_trucks_tab.dart:7:7 - unused_element
+warning - The declaration '_info' isn't referenced - lib\screens\admin\create_trucks_tab.dart:14:7 - unused_element
+warning - The declaration '_warning' isn't referenced - lib\screens\admin\create_trucks_tab.dart:15:7 - unused_element
+   info - Function literals shouldn't be passed to 'forEach' - lib\screens\admin\create_trucks_tab.dart:70:9 - avoid_function_literals_in_foreach_calls
+   info - Statements in an if should be enclosed in a block - lib\screens\admin\create_trucks_tab.dart:82:9 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\create_trucks_tab.dart:103:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\create_trucks_tab.dart:180:58 - deprecated_member_use
+  error - The method 'all' isn't defined for the type 'BorderSide' - lib\screens\admin\create_trucks_tab.dart:183:106 - undefined_method
+  error - The method 'all' isn't defined for the type 'BorderSide' - lib\screens\admin\create_trucks_tab.dart:184:113 - undefined_method
+   info - 'dart:html' is deprecated and shouldn't be used. Use package:web and dart:js_interop instead - lib\screens\admin\pending_approvals_tab.dart:1:1 - deprecated_member_use
+   info - Don't use web-only libraries outside Flutter web plugins - lib\screens\admin\pending_approvals_tab.dart:1:1 - avoid_web_libraries_in_flutter
+warning - The declaration '_card' isn't referenced - lib\screens\admin\pending_approvals_tab.dart:8:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:106:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:108:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:144:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:146:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:297:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:317:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:400:30 - deprecated_member_use
+warning - The declaration '_ProfileSheet' isn't referenced - lib\screens\admin\pending_approvals_tab.dart:507:7 - unused_element
+  error - The name '_ProfileSheet' is already defined - lib\screens\admin\pending_approvals_tab.dart:507:7 - duplicate_definition
+  error - Undefined name '_driverColor' - lib\screens\admin\pending_approvals_tab.dart:515:39 - undefined_identifier
+  error - Undefined name '_officerColor' - lib\screens\admin\pending_approvals_tab.dart:515:54 - undefined_identifier
+  error - Undefined name '_driverLight' - lib\screens\admin\pending_approvals_tab.dart:516:39 - undefined_identifier
+  error - Undefined name '_officerLight' - lib\screens\admin\pending_approvals_tab.dart:516:54 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:575:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\pending_approvals_tab.dart:712:55 - deprecated_member_use
+  error - Undefined name '_accentLight' - lib\screens\admin\pending_approvals_tab.dart:786:22 - undefined_identifier
+  error - Undefined name '_driverLight' - lib\screens\admin\pending_approvals_tab.dart:839:20 - undefined_identifier
+  error - Undefined name '_driverColor' - lib\screens\admin\pending_approvals_tab.dart:841:39 - undefined_identifier
+  error - Undefined name '_driverColor' - lib\screens\admin\pending_approvals_tab.dart:849:26 - undefined_identifier
+  error - Invalid constant value - lib\screens\admin\pending_approvals_tab.dart:854:26 - invalid_constant
+  error - Undefined name '_driverColor' - lib\screens\admin\pending_approvals_tab.dart:854:26 - undefined_identifier
+  error - Invalid constant value - lib\screens\admin\pending_approvals_tab.dart:877:32 - invalid_constant
+  error - Undefined name '_driverColor' - lib\screens\admin\pending_approvals_tab.dart:877:32 - undefined_identifier
+  error - Invalid constant value - lib\screens\admin\pending_approvals_tab.dart:889:24 - invalid_constant
+  error - Undefined name '_driverColor' - lib\screens\admin\pending_approvals_tab.dart:889:24 - undefined_identifier
+warning - The declaration '_ConfirmDialog' isn't referenced - lib\screens\admin\pending_approvals_tab.dart:900:7 - unused_element
+  error - The name '_ConfirmDialog' is already defined - lib\screens\admin\pending_approvals_tab.dart:900:7 - duplicate_definition
+  error - Undefined name '_dangerLight' - lib\screens\admin\pending_approvals_tab.dart:917:24 - undefined_identifier
+warning - The declaration '_card' isn't referenced - lib\screens\admin\users_tab.dart:7:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\users_tab.dart:222:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\users_tab.dart:242:67 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\users_tab.dart:277:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\users_tab.dart:279:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\users_tab.dart:290:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\users_tab.dart:329:43 - deprecated_member_use
+warning - The declaration '_card' isn't referenced - lib\screens\driver\dashboard.dart:15:7 - unused_element
+warning - The declaration '_warning' isn't referenced - lib\screens\driver\dashboard.dart:22:7 - unused_element
+warning - Unnecessary cast - lib\screens\driver\dashboard.dart:75:20 - unnecessary_cast
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:427:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:430:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:532:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:546:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:648:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:659:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\dashboard.dart:678:22 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\screens\driver\dashboard.dart:733:15 - deprecated_member_use
+warning - The declaration '_card' isn't referenced - lib\screens\driver\driver_notifications.dart:8:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_notifications.dart:135:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_notifications.dart:159:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_notifications.dart:204:50 - deprecated_member_use
+  error - The name 'DriverPickupScreen' isn't a class - lib\screens\driver\driver_notifications.dart:262:57 - creation_with_non_type
+warning - The declaration '_card' isn't referenced - lib\screens\driver\driver_pickup_history_page.dart:8:7 - unused_element
+   info - Unnecessary use of multiple underscores - lib\screens\driver\driver_pickup_history_page.dart:52:35 - unnecessary_underscores
+warning - The declaration '_card' isn't referenced - lib\screens\driver\driver_pickups.dart:10:7 - unused_element
+warning - The declaration '_accentDim' isn't referenced - lib\screens\driver\driver_pickups.dart:12:7 - unused_element
+warning - The declaration '_navigate' isn't referenced - lib\screens\driver\driver_pickups.dart:23:16 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_pickups.dart:346:53 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\driver\driver_pickups.dart:386:21 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\driver\driver_pickups.dart:391:21 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\driver\driver_pickups.dart:421:21 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_pickups.dart:483:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_pickups.dart:485:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_pickups.dart:725:26 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_pickups.dart:727:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\driver\driver_pickups.dart:871:59 - deprecated_member_use
+warning - The declaration '_card' isn't referenced - lib\screens\login_screen.dart:14:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:199:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:216:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:230:42 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:353:35 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\screens\officer\bin_monitor_page.dart:124:17 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\bin_monitor_page.dart:423:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\bin_monitor_page.dart:425:41 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\officer\officer_dashboard.dart:59:39 - use_build_context_synchronously
+warning - The declaration '_OfficerNotificationListener' isn't referenced - lib\screens\officer\truck_monitor_page.dart:16:7 - unused_element
+   info - Don't invoke 'print' in production code - lib\screens\officer\truck_monitor_page.dart:391:5 - avoid_print
+   info - Unnecessary use of multiple underscores - lib\screens\officer\truck_monitor_page.dart:584:28 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\truck_monitor_page.dart:633:42 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\truck_monitor_page.dart:702:46 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\screens\officer\truck_monitor_page.dart:781:45 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\officer\truck_monitor_page.dart:783:45 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\truck_monitor_page.dart:810:68 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\truck_monitor_page.dart:813:67 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\screens\officer\truck_monitor_page.dart:865:45 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\truck_monitor_page.dart:889:66 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\officer\truck_monitor_page.dart:892:67 - deprecated_member_use
+warning - Unused import: 'package:image_picker/image_picker.dart' - lib\screens\resident\complaint_status_screen.dart:4:8 - unused_import
+warning - Unused import: 'dart:typed_data' - lib\screens\resident\complaint_status_screen.dart:5:8 - unused_import
+warning - Unused import: '../../services/cloudinary_service.dart' - lib\screens\resident\complaint_status_screen.dart:7:8 - unused_import
+warning - The declaration '_card' isn't referenced - lib\screens\resident\complaint_status_screen.dart:15:7 - unused_element
+warning - The declaration '_accentDim' isn't referenced - lib\screens\resident\complaint_status_screen.dart:17:7 - unused_element
+warning - The declaration '_error' isn't referenced - lib\screens\resident\complaint_status_screen.dart:21:7 - unused_element
+   info - Unnecessary use of multiple underscores - lib\screens\resident\complaint_status_screen.dart:132:33 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\complaint_status_screen.dart:190:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\complaint_status_screen.dart:308:34 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\resident\complaint_status_screen.dart:435:9 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\resident\dashboard_screen.dart:49:39 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\dashboard_screen.dart:76:42 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\screens\resident\dashboard_screen.dart:107:43 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\dashboard_screen.dart:232:41 - deprecated_member_use
+warning - Unused import: 'package:flutter_image_compress/flutter_image_compress.dart' - lib\screens\resident\file_complaint_screen.dart:3:8 - unused_import
+warning - The declaration '_card' isn't referenced - lib\screens\resident\file_complaint_screen.dart:16:7 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\file_complaint_screen.dart:351:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:309:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:311:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:334:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:394:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:408:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:526:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:551:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:554:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:566:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:568:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:621:27 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\image_classification_screen.dart:623:46 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\screens\resident\notification_screen.dart:86:35 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\notification_screen.dart:97:72 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\notification_screen.dart:104:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\notification_screen.dart:104:74 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\resident\notification_screen.dart:137:66 - deprecated_member_use
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart' - lib\screens\signup_screen.dart:2:8 - unnecessary_import
+warning - The declaration '_card' isn't referenced - lib\screens\signup_screen.dart:15:7 - unused_element
+   info - Don't use 'BuildContext's across async gaps - lib\screens\signup_screen.dart:212:11 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\signup_screen.dart:397:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\signup_screen.dart:414:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\signup_screen.dart:428:42 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\screens\signup_screen.dart:476:25 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:54:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:65:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:71:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:75:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:86:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:95:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:104:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:107:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:110:7 - avoid_print
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart' - lib\services\background_service.dart:3:8 - unused_import
+   info - The constant name 'BIN_THRESHOLD' isn't a lowerCamelCase identifier - lib\services\bin_service.dart:5:20 - constant_identifier_names
+warning - Unnecessary cast - lib\services\bin_service.dart:15:20 - unnecessary_cast
+   info - Don't invoke 'print' in production code - lib\services\driver_location_updater.dart:27:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:49:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:84:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:170:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:202:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:204:7 - avoid_print
+   info - Don't use 'BuildContext's across async gaps - lib\services\notification_service.dart:56:27 - use_build_context_synchronously
+
+flutter : 316 issues 
+found. (ran in 3.0s)
+At line:1 char:1
++ flutter analyze 
+--no-fatal-infos 
+--no-fatal-warnings 2>&1 
+| Out-File  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (3  
+  16 issues found. (ran   
+  in 3.0s):String) [],    
+ RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 

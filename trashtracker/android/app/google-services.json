@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1019816228257",
+    "project_id": "trashtracker-6816a",
+    "storage_bucket": "trashtracker-6816a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1019816228257:android:0ab784aa69169700a687e0",
+        "android_client_info": {
+          "package_name": "com.example.trashtracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1019816228257-q3rfo3uo2s9fuiut6jpq3a1gk1d9jsus.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.trashtracker",
+            "certificate_hash": "a0f9518766b952dfcd450d1260b768d8cf9604b1"
+          }
+        },
+        {
+          "client_id": "1019816228257-n447pdm3i8v2n6pf3ej1r7majj5vho5g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdFXhTelKi8IbIjcCawz3H3V_YGXN0sz0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1019816228257-n447pdm3i8v2n6pf3ej1r7majj5vho5g.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1019816228257-52745ouqcv8l31icpnavhvotoa8tq3bd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.trashtracker"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
